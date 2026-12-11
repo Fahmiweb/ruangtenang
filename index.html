@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruang Tenang BK</title>
+<meta name="claude:search" content="Website layanan Bimbingan dan Konseling (BK) bernuansa pendidikan Islam untuk siswa dan anak-anak. Berisi contoh kecemasan seperti cemas ujian, malu tampil, overthinking, dan takut gagal beserta cara menanganinya, latihan napas balon, mitos dan fakta tentang konselor, serta tombol tanya lewat WhatsApp. Desain ceria, warna-warni, ramah anak.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap">
+<style>
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* Layout: navbar lengket + 3 "halaman" (hash route) bergantian; pita-pita warna selebar layar dengan isi di tengah, kartu membulat seperti stiker */
+:root{
+  --bg:#FFF5DF;          /* krem cerah */
+  --surface:#FFFDF6;
+  --cream-deep:#FFEBC2;
+  --ink:#24324A;         /* biru tua untuk teks */
+  --muted:#5D6B82;
+  --teal:#13A89E;        /* hijau toska khas nuansa islami */
+  --teal-soft:#DDF5F2;
+  --sun:#FFC83D;         /* kuning matahari */
+  --sun-soft:#FFF1C7;
+  --coral:#FF7A6B;
+  --coral-soft:#FFE3DF;
+  --grape:#7C6CF2;
+  --grape-soft:#ECE9FF;
+  --line:#F0DDB4;
+  --wa:#1FA855;
+  --shadow:0 6px 0 rgba(36,50,74,.10);
+  --font-display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-arab:"Amiri","Traditional Arabic","Times New Roman",serif;
+  --r:22px;
+}
+/* Tema krem cerah dipakai di semua perangkat (tanpa mode gelap) */
+:root{color-scheme:light}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--surface)}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--grape);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{padding-block:64px}
+.eyebrow{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);background:var(--teal-soft);padding:4px 12px;border-radius:999px}
+.sec-head{display:grid;gap:12px;max-width:680px;margin-bottom:32px}
+.sec-head h2{font-size:clamp(28px,4.4vw,40px)}
+.sec-head p{color:var(--muted)}
+
+/* ---------- Navbar ---------- */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--surface);border-bottom:3px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-mark{width:42px;height:42px;flex:none}
+.brand b{font-family:var(--font-display);font-size:22px;font-weight:800;line-height:1}
+.brand small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.menu{display:flex;gap:6px;flex-wrap:wrap}
+.menu a{text-decoration:none;font-weight:800;font-size:15px;padding:8px 14px;border-radius:999px;color:var(--muted);transition:background .2s,color .2s}
+.menu a:hover{background:var(--sun-soft);color:var(--ink)}
+.menu a[aria-current="page"]{background:var(--teal);color:#fff}
+@media (max-width:640px){.menu{width:100%;justify-content:space-between}.menu a{padding:8px 10px;font-size:14px}}
+
+/* ---------- Tombol ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:18px;text-decoration:none;padding:12px 22px;border-radius:999px;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .15s,box-shadow .15s;cursor:pointer;background:var(--surface);color:var(--ink)}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--ink)}
+.btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--ink)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-sun{background:var(--sun);color:#24324A}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-row{display:flex;flex-wrap:wrap;gap:14px}
+
+/* ---------- Pola bintang islami ---------- */
+.pattern{background-color:var(--cream-deep);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%2313A89E' stroke-opacity='.22' stroke-width='2'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-block:56px 64px}
+.hero h1{font-size:clamp(36px,6vw,62px);font-weight:800}
+.hero h1 .hl{color:var(--teal);position:relative;white-space:nowrap}
+.hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:12px;background:var(--sun);opacity:.6;z-index:-1;border-radius:6px}
+.hero-copy{display:grid;gap:20px;min-width:0}
+.hero-copy > p{font-size:19px;color:var(--muted);max-width:560px}
+.salam{font-weight:800;color:var(--coral)}
+.hero-art{min-width:0}
+.hero-art svg{width:100%;height:auto;display:block}
+.float{animation:float 5s ease-in-out infinite}
+.float.d2{animation-delay:-2s}.float.d3{animation-delay:-3.5s}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:380px;margin:0 auto;order:-1}}
+
+/* ---------- Ayat ---------- */
+.ayat{background:var(--surface);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:28px;display:grid;gap:12px;text-align:center;max-width:760px;margin:0 auto}
+.ayat .arab{font-family:var(--font-arab);font-size:clamp(26px,4vw,34px);line-height:1.9;direction:rtl;color:var(--teal)}
+.ayat .arti{font-size:18px;font-weight:700}
+.ayat cite{font-style:normal;font-size:14px;color:var(--muted);font-weight:700}
+
+/* ---------- Kartu fitur beranda ---------- */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media (max-width:860px){.grid-3{grid-template-columns:1fr}}
+.feature{background:var(--surface);border-radius:var(--r);padding:26px;border:3px solid var(--line);display:grid;gap:12px;align-content:start;text-decoration:none;transition:transform .2s,border-color .2s}
+.feature:hover{transform:translateY(-4px) rotate(-.5deg);border-color:var(--ink)}
+.feature .ico{width:64px;height:64px;border-radius:20px;display:grid;place-items:center}
+.feature .ico svg{width:36px;height:36px}
+.feature h3{font-size:24px}
+.feature p{color:var(--muted)}
+.feature .more{font-weight:800;color:var(--teal)}
+.bg-teal{background:var(--teal-soft)}.bg-sun{background:var(--sun-soft)}.bg-coral{background:var(--coral-soft)}.bg-grape{background:var(--grape-soft)}
+
+/* ---------- Mood check ---------- */
+.mood{background:var(--sun-soft);border-radius:32px;padding:32px;display:grid;gap:20px}
+.mood h3{font-size:clamp(24px,3.4vw,32px)}
+.mood-opts{display:flex;flex-wrap:wrap;gap:12px}
+.mood-opts button{font:inherit;font-weight:800;background:var(--surface);color:var(--ink);border:3px solid var(--line);border-radius:18px;padding:10px 16px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:transform .15s,border-color .15s}
+.mood-opts button:hover{transform:translateY(-2px)}
+.mood-opts button[aria-pressed="true"]{border-color:var(--ink);background:var(--teal);color:#fff}
+.face{width:30px;height:30px;flex:none}
+.mood-reply{background:var(--surface);border-radius:18px;padding:18px 20px;border:3px dashed var(--teal);font-weight:700}
+
+/* ---------- Napas balon ---------- */
+.breathe{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+@media (max-width:820px){.breathe{grid-template-columns:1fr}}
+.balloon-stage{display:grid;place-items:center;min-height:300px;background:var(--grape-soft);border-radius:32px;position:relative;overflow:hidden}
+.balloon{width:150px;height:150px;border-radius:50% 50% 48% 48%;background:var(--coral);box-shadow:inset -18px -14px 0 rgba(0,0,0,.08);transform:scale(.55);transition:transform 4s ease-in-out;position:relative}
+.balloon::after{content:"";position:absolute;left:50%;bottom:-14px;width:16px;height:16px;background:var(--coral);transform:translateX(-50%) rotate(45deg);border-radius:3px}
+.balloon::before{content:"";position:absolute;top:22px;left:30px;width:26px;height:38px;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(25deg)}
+.balloon.big{transform:scale(1.15)}
+.breath-label{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-family:var(--font-display);font-weight:800;font-size:24px;color:var(--grape)}
+.breath-steps{display:grid;gap:10px;margin:16px 0 22px;padding:0;list-style:none;counter-reset:s}
+.breath-steps li{display:flex;gap:12px;align-items:flex-start;counter-increment:s}
+.breath-steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--grape);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
+
+/* ---------- Kecemasan ---------- */
+.page-hero{padding-block:48px 40px}
+.page-hero h1{font-size:clamp(32px,5.4vw,52px);font-weight:800;max-width:780px}
+.page-hero p{font-size:19px;color:var(--muted);max-width:640px;margin-top:14px}
+.chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-weight:800;font-size:14px;text-decoration:none;background:var(--surface);border:2px solid var(--line);padding:6px 14px;border-radius:999px}
+.chip:hover{border-color:var(--ink)}
+.note{background:var(--surface);border-left:6px solid var(--sun);border-radius:14px;padding:14px 18px;font-weight:700;color:var(--muted);margin-top:22px;max-width:760px}
+
+.anx-list{display:grid;gap:26px}
+.anx{background:var(--surface);border:3px solid var(--ink);border-radius:28px;box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:96px}
+.anx-top{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding:24px 26px}
+.anx-top .ico{width:76px;height:76px;border-radius:24px;display:grid;place-items:center}
+.anx-top .ico svg{width:46px;height:46px}
+.anx-top h3{font-size:clamp(24px,3.4vw,30px)}
+.anx-top p{color:var(--muted);margin-top:4px}
+.anx-quote{font-style:italic;font-weight:700;color:var(--ink);background:var(--bg);border-radius:14px;padding:10px 14px;margin-top:10px;display:inline-block}
+@media (max-width:560px){.anx-top{grid-template-columns:1fr}}
+.anx-body{display:grid;grid-template-columns:1fr 1.3fr;border-top:3px dashed var(--line)}
+@media (max-width:820px){.anx-body{grid-template-columns:1fr}}
+.anx-col{padding:22px 26px;display:grid;gap:12px;align-content:start;min-width:0}
+.anx-col + .anx-col{border-left:3px dashed var(--line)}
+@media (max-width:820px){.anx-col + .anx-col{border-left:0;border-top:3px dashed var(--line)}}
+.anx-col h4{font-size:19px;display:flex;align-items:center;gap:8px}
+.anx-col ul{margin:0;padding-left:0;list-style:none;display:grid;gap:8px}
+.anx-col li{position:relative;padding-left:26px}
+.signs li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--coral)}
+.tips li::before{content:"";position:absolute;left:2px;top:.35em;width:16px;height:16px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%2313A89E'/%3E%3Cpath d='M7 12.5l3.2 3L17 9' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.islami{background:var(--teal-soft);border-radius:16px;padding:14px 16px;display:grid;gap:6px}
+.islami b{color:var(--teal);font-family:var(--font-display);font-size:17px}
+.islami .arab{font-family:var(--font-arab);direction:rtl;font-size:22px;line-height:1.8;text-align:right}
+.anx-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:18px 26px;background:var(--sun-soft)}
+.anx-foot p{font-weight:700;max-width:600px}
+.anx-foot .btn{font-size:16px;padding:9px 18px}
+
+/* ---------- Manfaat ---------- */
+.benefit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media (max-width:760px){.benefit-grid{grid-template-columns:1fr}}
+.benefit{display:grid;grid-template-columns:auto 1fr;gap:16px;background:var(--surface);border:3px solid var(--line);border-radius:var(--r);padding:22px}
+.benefit .ico{width:56px;height:56px;border-radius:18px;display:grid;place-items:center}
+.benefit .ico svg{width:30px;height:30px}
+.benefit h3{font-size:21px;margin-bottom:4px}
+.benefit p{color:var(--muted)}
+
+.myth-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media (max-width:760px){.myth-grid{grid-template-columns:1fr}}
+.flip{perspective:1000px;min-height:230px;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;width:100%}
+.flip-inner{position:relative;width:100%;height:100%;min-height:230px;transition:transform .6s;transform-style:preserve-3d}
+.flip[aria-pressed="true"] .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);border:3px solid var(--ink);box-shadow:var(--shadow);padding:24px;display:grid;gap:10px;align-content:start}
+.flip-front{background:var(--coral-soft)}
+.flip-back{background:var(--teal-soft);transform:rotateY(180deg)}
+.tag{justify-self:start;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:3px 12px;border-radius:999px;color:#fff}
+.tag.myth{background:var(--coral)}.tag.fact{background:var(--teal)}
+.flip-face h3{font-size:22px}
+.flip-face .hint{font-size:14px;font-weight:800;color:var(--muted);margin-top:auto}
+@media (prefers-reduced-motion:reduce){.flip-inner{transition:none}}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none;padding:0;margin:0;counter-reset:st}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.steps li{counter-increment:st;background:var(--surface);border-radius:var(--r);padding:22px;border:3px solid var(--line);display:grid;gap:8px;align-content:start}
+.steps li::before{content:"Langkah " counter(st);font-family:var(--font-display);font-weight:800;color:var(--grape);font-size:15px}
+.steps h3{font-size:21px}
+.steps p{color:var(--muted)}
+
+.faq{display:grid;gap:12px;max-width:820px}
+.faq details{background:var(--surface);border:3px solid var(--line);border-radius:18px;padding:4px 20px}
+.faq details[open]{border-color:var(--teal)}
+.faq summary{cursor:pointer;font-family:var(--font-display);font-weight:700;font-size:19px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--teal);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding-bottom:16px;color:var(--muted)}
+
+/* ---------- CTA WA ---------- */
+.cta{background:var(--teal);color:#fff;border-radius:36px;padding:40px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(28px,4.4vw,42px)}
+.cta p{opacity:.95;margin-top:10px;max-width:560px;font-size:18px}
+.cta .btn{border-color:#24324A;box-shadow:0 5px 0 #24324A}
+.cta-num{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-weight:800}
+.cta-num code{font-family:var(--font-body);background:rgba(255,255,255,.18);padding:4px 12px;border-radius:10px;user-select:all}
+.copy{font:inherit;font-weight:800;font-size:14px;background:#fff;color:#0d6f68;border:0;border-radius:999px;padding:5px 12px;cursor:pointer}
+@media (max-width:760px){.cta{grid-template-columns:1fr;padding:28px}}
+
+/* ---------- Footer ---------- */
+footer{border-top:3px solid var(--line);margin-top:24px}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;padding-block:36px}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
+footer p{color:var(--muted);font-size:15px}
+.darurat{background:var(--coral-soft);border-radius:18px;padding:16px 18px;display:grid;gap:6px}
+.darurat b{font-family:var(--font-display);font-size:18px}
+.darurat p{color:var(--ink)}
+
+/* ---------- WA melayang ---------- */
+.wa-float{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;border:3px solid #24324A;box-shadow:0 5px 0 #24324A;transition:transform .15s}
+.wa-float:hover{transform:scale(1.08) rotate(-6deg)}
+.wa-float svg{width:34px;height:34px}
+.wa-bubble{position:absolute;right:72px;bottom:12px;background:var(--surface);color:var(--ink);font-weight:800;font-size:14px;white-space:nowrap;padding:6px 12px;border-radius:14px;border:2px solid var(--ink)}
+@media (max-width:520px){.wa-bubble{display:none}}
+
+/* ---------- Halaman ---------- */
+.page{animation:pop .45s ease}
+@keyframes pop{from{transform:translateY(10px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#beranda" aria-label="Ruang Tenang BK, ke beranda">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="8" y="8" width="32" height="32" rx="6" fill="#13A89E"/>
+        <rect x="8" y="8" width="32" height="32" rx="6" fill="#13A89E" transform="rotate(45 24 24)"/>
+        <circle cx="24" cy="24" r="11" fill="#FFC83D"/>
+        <path d="M19 25.5c1.4 2 3 3 5 3s3.6-1 5-3" stroke="#24324A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <circle cx="20" cy="21" r="1.7" fill="#24324A"/><circle cx="28" cy="21" r="1.7" fill="#24324A"/>
+      </svg>
+      <span><b>Ruang Tenang</b><small>Bimbingan &amp; Konseling Islami</small></span>
+    </a>
+    <nav class="menu" aria-label="Menu utama">
+      <a href="#beranda" data-link="beranda">Beranda</a>
+      <a href="#kecemasan" data-link="kecemasan">Kecemasan &amp; Solusi</a>
+      <a href="#manfaat" data-link="manfaat">Jangan Takut ke Konselor</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= BERANDA ================= -->
+<section class="page" id="page-beranda" data-page="beranda">
+  <div class="hero pattern">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="salam">Assalamu'alaikum, teman-teman!</p>
+        <h1>Hati lagi gelisah? Yuk, cerita di <span class="hl">Ruang Tenang</span></h1>
+        <p>Tempat belajar mengenali rasa cemas, menemukan cara menenangkan diri, dan terhubung dengan guru BK yang siap mendengarkan tanpa menghakimi.</p>
+        <div class="btn-row">
+          <a class="btn btn-wa js-wa" href="#" data-msg="Assalamu'alaikum Bu/Pak Konselor, saya ingin bercerita.">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+            Curhat via WhatsApp
+          </a>
+          <a class="btn btn-sun" href="#kecemasan">Kenali rasa cemas</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 400 360">
+          <circle cx="200" cy="190" r="150" fill="#FFF1C7"/>
+          <g class="float"><circle cx="70" cy="70" r="22" fill="#FFC83D"/><circle cx="70" cy="70" r="32" fill="none" stroke="#FFC83D" stroke-width="4" stroke-dasharray="6 9"/></g>
+          <g class="float d2"><path d="M330 60a28 28 0 1 0 22 46 22 22 0 1 1-22-46Z" fill="#7C6CF2"/></g>
+          <g class="float d3"><path d="M340 230l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2Z" fill="#FF7A6B"/></g>
+          <!-- anak 1 -->
+          <g>
+            <path d="M95 330c0-55 30-85 65-85s65 30 65 85Z" fill="#13A89E"/>
+            <circle cx="160" cy="200" r="46" fill="#F6C9A0"/>
+            <path d="M112 196c0-34 22-54 48-54s48 20 48 54c-10-14-26-22-48-22s-38 8-48 22Z" fill="#24324A"/>
+            <path d="M112 196c-6 30 2 60 10 74l12-30Z M208 196c6 30-2 60-10 74l-12-30Z" fill="#24324A"/>
+            <circle cx="145" cy="204" r="5" fill="#24324A"/><circle cx="175" cy="204" r="5" fill="#24324A"/>
+            <path d="M148 222c7 7 17 7 24 0" stroke="#24324A" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="136" cy="218" r="6" fill="#FF7A6B" opacity=".45"/><circle cx="184" cy="218" r="6" fill="#FF7A6B" opacity=".45"/>
+          </g>
+          <!-- anak 2 berpeci -->
+          <g>
+            <path d="M210 330c0-48 25-74 56-74s56 26 56 74Z" fill="#FFC83D"/>
+            <circle cx="266" cy="218" r="40" fill="#D9A27A"/>
+            <path d="M228 200c0-10 17-18 38-18s38 8 38 18v4h-76Z" fill="#24324A"/>
+            <circle cx="253" cy="222" r="4.5" fill="#24324A"/><circle cx="279" cy="222" r="4.5" fill="#24324A"/>
+            <path d="M255 238c6 6 16 6 22 0" stroke="#24324A" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- balon chat -->
+          <g class="float d2">
+            <rect x="238" y="96" width="120" height="62" rx="22" fill="#fff" stroke="#24324A" stroke-width="4"/>
+            <path d="M262 156l-8 20 24-18" fill="#fff" stroke="#24324A" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M298 140s-22-12-22-26a11 11 0 0 1 22-3 11 11 0 0 1 22 3c0 14-22 26-22 26Z" fill="#FF7A6B"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <figure class="ayat" style="margin:0 auto">
+        <div class="arab" lang="ar">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</div>
+        <p class="arti">"Ingatlah, hanya dengan mengingat Allah hati menjadi tenang."</p>
+        <cite>QS. Ar-Ra'd [13]: 28</cite>
+      </figure>
+    </div>
+  </div>
+
+  <div class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Apa saja di sini?</span>
+        <h2>Tiga hal yang bisa kamu temukan</h2>
+        <p>Rasa cemas itu wajar dan dialami semua orang. Yang penting, kita tahu cara menghadapinya dan tahu ke mana harus minta tolong.</p>
+      </div>
+      <div class="grid-3">
+        <a class="feature" href="#kecemasan">
+          <span class="ico bg-coral"><svg viewBox="0 0 24 24" fill="none" stroke="#FF7A6B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h4l2-6 3 10 2-6h7"/></svg></span>
+          <h3>Kenali rasa cemas</h3>
+          <p>Cemas ujian, malu tampil, overthinking, takut gagal, sampai cemas karena diejek teman.</p>
+          <span class="more">Lihat contohnya →</span>
+        </a>
+        <a class="feature" href="#napas">
+          <span class="ico bg-grape"><svg viewBox="0 0 24 24" fill="none" stroke="#7C6CF2" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M5 19h5"/></svg></span>
+          <h3>Coba tenangkan diri</h3>
+          <p>Latihan napas balon dan dzikir sederhana yang bisa kamu lakukan di mana saja, kapan saja.</p>
+          <span class="more">Coba sekarang →</span>
+        </a>
+        <a class="feature" href="#manfaat">
+          <span class="ico bg-teal"><svg viewBox="0 0 24 24" fill="none" stroke="#13A89E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></span>
+          <h3>Berani ke konselor</h3>
+          <p>Ke BK bukan berarti nakal. Yuk, tahu manfaatnya dan bagaimana prosesnya.</p>
+          <span class="more">Baca selengkapnya →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="mood">
+        <h3>Bagaimana perasaanmu hari ini?</h3>
+        <div class="mood-opts" role="group" aria-label="Pilih perasaanmu">
+          <button type="button" data-mood="senang" aria-pressed="false"><svg class="face" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#FFC83D"/><circle cx="11" cy="13" r="2" fill="#24324A"/><circle cx="21" cy="13" r="2" fill="#24324A"/><path d="M9.5 19c3.5 5 9.5 5 13 0" stroke="#24324A" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Senang</button>
+          <button type="button" data-mood="biasa" aria-pressed="false"><svg class="face" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#9BE3DA"/><circle cx="11" cy="13" r="2" fill="#24324A"/><circle cx="21" cy="13" r="2" fill="#24324A"/><path d="M10 20h12" stroke="#24324A" stroke-width="2.4" stroke-linecap="round"/></svg>Biasa saja</button>
+          <button type="button" data-mood="cemas" aria-pressed="false"><svg class="face" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#C9C1FF"/><circle cx="11" cy="13" r="2" fill="#24324A"/><circle cx="21" cy="13" r="2" fill="#24324A"/><path d="M9 21c2-2 3.5 0 5-1.5s3 0 4.5-1.5 3 0 4.5-1" stroke="#24324A" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>Cemas</button>
+          <button type="button" data-mood="sedih" aria-pressed="false"><svg class="face" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#A8CBFF"/><circle cx="11" cy="13" r="2" fill="#24324A"/><circle cx="21" cy="13" r="2" fill="#24324A"/><path d="M10 22c3.5-4 8.5-4 12 0" stroke="#24324A" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M22 16c1 2 1 3 0 4-1-1-1-2 0-4Z" fill="#4A90E2"/></svg>Sedih</button>
+          <button type="button" data-mood="marah" aria-pressed="false"><svg class="face" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#FF9D91"/><path d="M8 10l5 2.5M24 10l-5 2.5" stroke="#24324A" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="15" r="2" fill="#24324A"/><circle cx="21" cy="15" r="2" fill="#24324A"/><path d="M11 22c3-2 7-2 10 0" stroke="#24324A" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Kesal</button>
+        </div>
+        <p class="mood-reply" id="moodReply" aria-live="polite">Pilih salah satu wajah di atas. Semua perasaan boleh dirasakan, tidak ada yang salah.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" id="napas" style="padding-top:0;scroll-margin-top:90px">
+    <div class="wrap breathe">
+      <div>
+        <span class="eyebrow">Latihan 1 menit</span>
+        <h2 style="font-size:clamp(28px,4.4vw,40px);margin-top:12px">Napas Balon</h2>
+        <p style="color:var(--muted);margin-top:10px">Saat jantung berdebar dan pikiran ribut, napas pelan membantu tubuh merasa aman kembali. Ikuti balonnya.</p>
+        <ol class="breath-steps">
+          <li>Tarik napas lewat hidung selama 4 hitungan, balon mengembang.</li>
+          <li>Tahan sebentar sambil berucap dalam hati: <b>"Bismillah"</b>.</li>
+          <li>Hembuskan pelan lewat mulut selama 4 hitungan, balon mengempis.</li>
+          <li>Ulangi 5 kali, lalu ucapkan <b>"Alhamdulillah"</b>.</li>
+        </ol>
+        <button class="btn btn-sun" type="button" id="breathBtn">Mulai latihan</button>
+      </div>
+      <div class="balloon-stage" aria-hidden="true">
+        <div class="balloon" id="balloon"></div>
+        <div class="breath-label" id="breathLabel">Siap?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KECEMASAN ================= -->
+<section class="page" id="page-kecemasan" data-page="kecemasan" hidden>
+  <div class="page-hero pattern">
+    <div class="wrap">
+      <span class="eyebrow" style="background:var(--surface)">Contoh kecemasan &amp; solusinya</span>
+      <h1 style="margin-top:14px">Rasa cemas punya banyak wajah. Mana yang pernah kamu rasakan?</h1>
+      <p>Cemas adalah reaksi alami tubuh saat merasa terancam. Sedikit cemas bisa membuat kita lebih siap. Tapi kalau terlalu sering dan mengganggu, saatnya kita belajar menghadapinya.</p>
+      <div class="chip-row">
+        <a class="chip" href="#ujian" data-scroll>Cemas ujian</a>
+        <a class="chip" href="#sosial" data-scroll>Malu tampil</a>
+        <a class="chip" href="#overthinking" data-scroll>Overthinking</a>
+        <a class="chip" href="#gagal" data-scroll>Takut gagal</a>
+        <a class="chip" href="#bully" data-scroll>Diejek teman</a>
+        <a class="chip" href="#rumah" data-scroll>Masalah di rumah</a>
+      </div>
+      <p class="note">Halaman ini untuk edukasi, bukan diagnosis. Kalau rasa cemas membuatmu sulit tidur, tidak mau sekolah, atau terus menangis selama lebih dari dua minggu, ceritakan ke guru BK atau orang tuamu ya.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap anx-list">
+
+      <article class="anx" id="ujian">
+        <div class="anx-top">
+          <span class="ico bg-sun"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="4" fill="#fff" stroke="#24324A" stroke-width="3"/><path d="M16 16h16M16 23h16M16 30h9" stroke="#24324A" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="36" r="8" fill="#FF7A6B"/><path d="M36 32v4.5M36 39.5v.5" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span>
+          <div>
+            <h3>Cemas Menghadapi Ujian</h3>
+            <p>Gelisah berlebihan sebelum atau saat ulangan, ujian, dan penilaian.</p>
+            <span class="anx-quote">"Besok ujian... kalau aku lupa semua materinya gimana?"</span>
+          </div>
+        </div>
+        <div class="anx-body">
+          <div class="anx-col">
+            <h4>Tanda-tandanya</h4>
+            <ul class="signs">
+              <li>Perut mulas, tangan dingin, atau berkeringat</li>
+              <li>Susah tidur malam sebelum ujian</li>
+              <li>Pikiran mendadak "kosong" saat membaca soal</li>
+              <li>Ingin pura-pura sakit agar tidak masuk</li>
+            </ul>
+          </div>
+          <div class="anx-col">
+            <h4>Cara menanganinya</h4>
+            <ul class="tips">
+              <li>Belajar sedikit-sedikit sejak jauh hari, bukan semalam suntuk</li>
+              <li>Tidur cukup dan sarapan sebelum berangkat</li>
+              <li>Saat panik, berhenti sejenak dan lakukan napas balon 3 kali</li>
+              <li>Kerjakan soal yang mudah dulu agar percaya diri tumbuh</li>
+              <li>Ingat: nilai bukan ukuran seluruh dirimu</li>
+            </ul>
+            <div class="islami">
+              <b>Amalan penenang</b>
+              <p>Berwudhu sebelum belajar, lalu baca doa memohon kemudahan:</p>
+              <p class="arab" lang="ar">رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي</p>
+              <p><i>"Ya Tuhanku, lapangkanlah dadaku dan mudahkanlah urusanku."</i> (QS. Thaha: 25–26)</p>
+            </div>
+          </div>
+        </div>
+        <div class="anx-foot">
+          <p>Masih deg-degan berlebihan setiap mau ujian? Guru BK bisa membantu menyusun cara belajar yang pas untukmu.</p>
+          <a class="btn btn-wa js-wa" href="#" data-msg="Assalamu'alaikum, saya sering cemas berlebihan saat menghadapi ujian. Boleh saya konsultasi?">Tanya konselor</a>
+        </div>
+      </article>
+
+      <article class="anx" id="sosial">
+        <div class="anx-top">
+          <span class="ico bg-grape"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="18" r="9" fill="#fff" stroke="#24324A" stroke-width="3"/><path d="M8 42c2-9 8-13 16-13s14 4 16 13" fill="#7C6CF2" stroke="#24324A" stroke-width="3" stroke-linejoin="round"/><path d="M5 10l4 3M43 10l-4 3M24 2v4" stroke="#FFC83D" stroke-width="3" stroke-linecap="round"/></svg></span>
+          <div>
+            <h3>Malu dan Takut Tampil (Cemas Sosial)</h3>
+            <p>Takut dinilai atau ditertawakan saat berbicara di depan orang banyak.</p>
+            <span class="anx-quote">"Aku tahu jawabannya, tapi takut salah kalau angkat tangan."</span>
+          </div>
+        </div>
+        <div class="anx-body">
+          <div class="anx-col">
+            <h4>Tanda-tandanya</h4>
+            <ul class="signs">
+              <li>Wajah memerah, suara bergetar saat presentasi</li>
+              <li>Menghindari kerja kelompok atau acara kelas</li>
+              <li>Terus memikirkan "tadi aku kelihatan aneh, ya?"</li>
+              <li>Sulit memulai obrolan dengan teman baru</li>
+            </ul>
+          </div>
+          <div class="anx-col">
+            <h4>Cara menanganinya</h4>
+            <ul class="tips">
+              <li>Latihan bicara di depan cermin atau keluarga dulu</li>
+              <li>Mulai dari langkah kecil: menyapa satu teman per hari</li>
+              <li>Fokus pada pesan yang ingin disampaikan, bukan wajah penonton</li>
+              <li>Ingat bahwa orang lain jarang memperhatikan kesalahan kecil kita</li>
+              <li>Puji dirimu setelah berhasil mencoba, apa pun hasilnya</li>
+            </ul>
+            <div class="islami">
+              <b>Amalan penenang</b>
+              <p>Doa Nabi Musa sebelum berbicara di hadapan orang:</p>
+              <p class="arab" lang="ar">وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي يَفْقَهُوا قَوْلِي</p>
+              <p><i>"Lepaskanlah kekakuan dari lidahku, agar mereka mengerti perkataanku."</i> (QS. Thaha: 27–28)</p>
+            </div>
+          </div>
+        </div>
+        <div class="anx-foot">
+          <p>Konselor bisa mengajakmu berlatih percaya diri pelan-pelan, sesuai kecepatanmu.</p>
+          <a class="btn btn-wa js-wa" href="#" data-msg="Assalamu'alaikum, saya sering malu dan takut tampil di depan teman-teman. Boleh saya konsultasi?">Tanya konselor</a>
+        </div>
+      </article>
+
+      <article class="anx" id="overthinking">
+        <div class="anx-top">
+          <span class="ico bg-teal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 30a12 12 0 1 1 20 0v6H14Z" fill="#fff" stroke="#24324A" stroke-width="3" stroke-linejoin="round"/><path d="M18 42h12" stroke="#24324A" stroke-width="3" stroke-linecap="round"/><path d="M19 20c2-4 8-4 9 0s-5 4-4 8" stroke="#13A89E" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span>
+          <div>
+            <h3>Overthinking (Terlalu Banyak Berpikir)</h3>
+            <p>Memikirkan hal yang sama berulang-ulang, biasanya kemungkinan terburuk.</p>
+            <span class="anx-quote">"Kok dia nggak balas chat-ku? Jangan-jangan dia marah..."</span>
+          </div>
+        </div>
+        <div class="anx-body">
+          <div class="anx-col">
+            <h4>Tanda-tandanya</h4>
+            <ul class="signs">
+              <li>Sulit tidur karena pikiran terus berputar</li>
+              <li>Membayangkan kejadian buruk yang belum tentu terjadi</li>
+              <li>Susah mengambil keputusan kecil</li>
+              <li>Cepat lelah walau tidak banyak bergerak</li>
+            </ul>
+          </div>
+          <div class="anx-col">
+            <h4>Cara menanganinya</h4>
+            <ul class="tips">
+              <li>Tulis semua pikiranmu di buku harian agar kepala lebih lega</li>
+              <li>Tanya dirimu: "Apa buktinya? Apa ada kemungkinan lain?"</li>
+              <li>Beri "waktu khawatir" 10 menit saja, setelah itu alihkan</li>
+              <li>Gerakkan badan: jalan santai, olahraga, atau bermain</li>
+              <li>Kurangi main HP menjelang tidur</li>
+            </ul>
+            <div class="islami">
+              <b>Amalan penenang</b>
+              <p>Serahkan hasilnya kepada Allah setelah berusaha. Ucapkan:</p>
+              <p class="arab" lang="ar">حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ</p>
+              <p><i>"Cukuplah Allah bagi kami, dan Dia sebaik-baik pelindung."</i> (QS. Ali 'Imran: 173)</p>
+            </div>
+          </div>
+        </div>
+        <div class="anx-foot">
+          <p>Pikiran yang ruwet lebih mudah diurai bersama. Konselor siap mendengar tanpa menghakimi.</p>
+          <a class="btn btn-wa js-wa" href="#" data-msg="Assalamu'alaikum, akhir-akhir ini saya sering overthinking dan susah tidur. Boleh saya konsultasi?">Tanya konselor</a>
+        </div>
+      </article>
+
+      <article class="anx" id="gagal">
+        <div class="anx-top">
+          <span class="ico bg-coral"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40l10-14 8 6 14-22" stroke="#24324A" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 10h7v7" stroke="#24324A" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="26" r="4" fill="#FF7A6B"/></svg></span>
+          <div>
+            <h3>Takut Gagal dan Ingin Selalu Sempurna</h3>
+            <p>Merasa harus selalu juara, sehingga takut mencoba hal baru.</p>
+            <span class="anx-quote">"Kalau nilaiku turun, orang tuaku pasti kecewa."</span>
+          </div>
+        </div>
+        <div class="anx-body">
+          <div class="anx-col">
+            <h4>Tanda-tandanya</h4>
+            <ul class="signs">
+              <li>Menunda tugas karena takut hasilnya kurang bagus</li>
+              <li>Sangat kecewa atau menangis karena kesalahan kecil</li>
+              <li>Membandingkan diri dengan teman terus-menerus</li>
+              <li>Menolak ikut lomba karena takut kalah</li>
+            </ul>
+          </div>
+          <div class="anx-col">
+            <h4>Cara menanganinya</h4>
+            <ul class="tips">
+              <li>Ubah target dari "harus sempurna" menjadi "berusaha sebaik mungkin"</li>
+              <li>Pecah tugas besar menjadi langkah-langkah kecil</li>
+              <li>Lihat kesalahan sebagai bahan belajar, bukan aib</li>
+              <li>Bandingkan dirimu dengan dirimu yang kemarin, bukan dengan orang lain</li>
+              <li>Ceritakan perasaanmu ke orang tua agar mereka paham</li>
+            </ul>
+            <div class="islami">
+              <b>Pegangan hati</b>
+              <p>Allah menilai usaha dan niat kita. Allah juga berjanji:</p>
+              <p class="arab" lang="ar">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا</p>
+              <p><i>"Maka sesungguhnya bersama kesulitan ada kemudahan."</i> (QS. Al-Insyirah: 5)</p>
+            </div>
+          </div>
+        </div>
+        <div class="anx-foot">
+          <p>Konselor bisa membantumu menyusun target yang realistis dan berbicara dengan orang tua.</p>
+          <a class="btn btn-wa js-wa" href="#" data-msg="Assalamu'alaikum, saya sering takut gagal dan merasa harus selalu sempurna. Boleh saya konsultasi?">Tanya konselor</a>
+        </div>
+      </article>
+
+      <article class="anx" id="bully">
+        <div class="anx-top">
+          <span class="ico bg-grape"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10Z" fill="#fff" stroke="#24324A" stroke-width="3" stroke-linejoin="round"/><path d="M24 15c-3-4-9-1-7 4 1 3 7 7 7 7s6-4 7-7c2-5-4-8-7-4Z" fill="#FF7A6B"/></svg></span>
+          <div>
+            <h3>Cemas karena Diejek atau Dirundung</h3>
+            <p>Takut ke sekolah karena sering diejek, dijauhi, atau diganggu teman, termasuk di media sosial.</p>
+            <span class="anx-quote">"Aku malas ke sekolah, mereka selalu mengejekku."</span>
+          </div>
+        </div>
+        <div class="anx-body">
+          <div class="anx-col">
+            <h4>Tanda-tandanya</h4>
+            <ul class="signs">
+              <li>Sering sakit perut atau pusing saat pagi hari sekolah</li>
+              <li>Menyendiri dan tidak mau bercerita</li>
+              <li>Takut membuka HP atau grup kelas</li>
+              <li>Barang sering hilang atau rusak</li>
+            </ul>
+          </div>
+          <div class="anx-col">
+            <h4>Cara menanganinya</h4>
+            <ul class="tips">
+              <li>Ingat, ini <b>bukan salahmu</b>. Tidak ada yang pantas dirundung</li>
+              <li>Ceritakan ke orang dewasa yang kamu percaya: orang tua, wali kelas, guru BK</li>
+              <li>Simpan bukti (tangkapan layar) jika terjadi di media sosial</li>
+              <li>Tetap dekat dengan teman yang baik padamu</li>
+              <li>Jauhi pelaku dan jangan membalas dengan kekerasan</li>
+            </ul>
+            <div class="islami">
+              <b>Pegangan hati</b>
+              <p>Islam melarang saling mengejek. Allah berfirman: <i>"Janganlah suatu kaum mengolok-olok kaum yang lain, boleh jadi mereka lebih baik."</i> (QS. Al-Hujurat: 11). Kamu berharga di sisi Allah.</p>
+            </div>
+          </div>
+        </div>
+        <div class="anx-foot">
+          <p>Perundungan perlu dihentikan oleh orang dewasa. Laporkan ke guru BK, ceritamu akan dijaga.</p>
+          <a class="btn btn-wa js-wa" href="#" data-msg="Assalamu'alaikum, saya ingin melaporkan/menceritakan perundungan yang saya alami. Mohon bantuannya.">Lapor ke konselor</a>
+        </div>
+      </article>
+
+      <article class="anx" id="rumah">
+        <div class="anx-top">
+          <span class="ico bg-sun"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22L24 7l18 15" stroke="#24324A" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 19v22h26V19" fill="#fff" stroke="#24324A" stroke-width="3" stroke-linejoin="round"/><path d="M28 30c0-3-4-5-4-5s-4 2-4 5a4 4 0 0 0 8 0Z" fill="#7C6CF2"/></svg></span>
+          <div>
+            <h3>Gelisah karena Masalah di Rumah</h3>
+            <p>Cemas karena orang tua sering bertengkar, berpisah, ada yang sakit, atau masalah keluarga lainnya.</p>
+            <span class="anx-quote">"Di rumah suka ada yang bertengkar, aku jadi susah fokus belajar."</span>
+          </div>
+        </div>
+        <div class="anx-body">
+          <div class="anx-col">
+            <h4>Tanda-tandanya</h4>
+            <ul class="signs">
+              <li>Sulit berkonsentrasi di kelas</li>
+              <li>Mudah marah atau mudah menangis</li>
+              <li>Takut pulang ke rumah, atau sebaliknya takut meninggalkan rumah</li>
+              <li>Merasa masalah keluarga adalah salahnya</li>
+            </ul>
+          </div>
+          <div class="anx-col">
+            <h4>Cara menanganinya</h4>
+            <ul class="tips">
+              <li>Pahami bahwa masalah orang dewasa bukan tanggung jawabmu</li>
+              <li>Cari satu orang dewasa yang bisa kamu ajak bicara</li>
+              <li>Tetap jalani kegiatan yang kamu suka: membaca, menggambar, olahraga</li>
+              <li>Ungkapkan perasaan lewat tulisan atau gambar</li>
+              <li>Jika ada kekerasan atau kamu merasa tidak aman, segera beri tahu guru</li>
+            </ul>
+            <div class="islami">
+              <b>Amalan penenang</b>
+              <p>Doakan keluargamu setelah shalat. Doa adalah cara kita ikut menjaga mereka:</p>
+              <p class="arab" lang="ar">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ</p>
+              <p><i>"Ya Tuhan kami, anugerahkanlah kepada kami keluarga yang menyejukkan hati."</i> (QS. Al-Furqan: 74)</p>
+            </div>
+          </div>
+        </div>
+        <div class="anx-foot">
+          <p>Kamu tidak harus menanggungnya sendirian. Cerita ke konselor bersifat rahasia.</p>
+          <a class="btn btn-wa js-wa" href="#" data-msg="Assalamu'alaikum, saya sedang gelisah karena ada masalah di rumah. Boleh saya bercerita?">Tanya konselor</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= MANFAAT ================= -->
+<section class="page" id="page-manfaat" data-page="manfaat" hidden>
+  <div class="page-hero pattern">
+    <div class="wrap">
+      <span class="eyebrow" style="background:var(--surface)">Edukasi untuk siswa</span>
+      <h1 style="margin-top:14px">Jangan takut ke konselor. Mereka teman, bukan hakim.</h1>
+      <p>Guru BK hadir untuk membantu semua siswa, bukan hanya yang bermasalah. Bercerita ke konselor itu tanda kamu berani dan peduli pada dirimu sendiri.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Manfaatnya</span>
+        <h2>Apa yang kamu dapat dari konseling?</h2>
+      </div>
+      <div class="benefit-grid">
+        <div class="benefit"><span class="ico bg-teal"><svg viewBox="0 0 24 24" fill="none" stroke="#13A89E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3l-9 9"/></svg></span><div><h3>Hati jadi lebih lega</h3><p>Masalah yang dipendam terasa berat. Saat diceritakan, beban terasa berkurang separuhnya.</p></div></div>
+        <div class="benefit"><span class="ico bg-sun"><svg viewBox="0 0 24 24" fill="none" stroke="#C99300" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg></span><div><h3>Menemukan jalan keluar</h3><p>Konselor membantumu melihat masalah dari sisi lain dan menemukan solusi sendiri.</p></div></div>
+        <div class="benefit"><span class="ico bg-coral"><svg viewBox="0 0 24 24" fill="none" stroke="#FF7A6B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9Z"/></svg></span><div><h3>Lebih percaya diri</h3><p>Kamu belajar mengenal kelebihanmu dan cara menghadapi rasa takut.</p></div></div>
+        <div class="benefit"><span class="ico bg-grape"><svg viewBox="0 0 24 24" fill="none" stroke="#7C6CF2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></span><div><h3>Prestasi belajar meningkat</h3><p>Pikiran yang tenang membuat lebih mudah fokus, mengingat, dan memahami pelajaran.</p></div></div>
+        <div class="benefit"><span class="ico bg-teal"><svg viewBox="0 0 24 24" fill="none" stroke="#13A89E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M15 20c0-2 1-4 3-4s3 1.5 3 4"/></svg></span><div><h3>Hubungan makin baik</h3><p>Belajar cara berteman, menyelesaikan konflik, dan berkomunikasi dengan orang tua.</p></div></div>
+        <div class="benefit"><span class="ico bg-sun"><svg viewBox="0 0 24 24" fill="none" stroke="#C99300" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></span><div><h3>Iman makin kuat</h3><p>Konseling islami mengajak kita bersabar, bersyukur, dan bertawakal kepada Allah.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Mitos atau fakta?</span>
+        <h2>Ketuk kartunya untuk tahu kebenarannya</h2>
+      </div>
+      <div class="myth-grid">
+        <button class="flip" type="button" aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-face flip-front"><span class="tag myth">Mitos</span><h3>"Yang dipanggil ke BK pasti anak nakal."</h3><span class="hint">Ketuk untuk membalik ↻</span></div>
+            <div class="flip-face flip-back"><span class="tag fact">Fakta</span><h3>BK untuk semua siswa.</h3><p>Siswa berprestasi pun datang ke BK untuk konsultasi belajar, memilih jurusan, atau sekadar bercerita.</p></div>
+          </div>
+        </button>
+        <button class="flip" type="button" aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-face flip-front"><span class="tag myth">Mitos</span><h3>"Nanti ceritaku disebar ke teman-teman."</h3><span class="hint">Ketuk untuk membalik ↻</span></div>
+            <div class="flip-face flip-back"><span class="tag fact">Fakta</span><h3>Konselor wajib menjaga rahasia.</h3><p>Kerahasiaan adalah aturan utama konseling. Cerita hanya dibagikan bila ada bahaya serius, dan itu pun untuk melindungimu.</p></div>
+          </div>
+        </button>
+        <button class="flip" type="button" aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-face flip-front"><span class="tag myth">Mitos</span><h3>"Minta tolong berarti aku lemah."</h3><span class="hint">Ketuk untuk membalik ↻</span></div>
+            <div class="flip-face flip-back"><span class="tag fact">Fakta</span><h3>Minta tolong itu tanda berani.</h3><p>Islam mengajarkan kita saling menolong dalam kebaikan (QS. Al-Ma'idah: 2). Mencari bantuan adalah bagian dari ikhtiar.</p></div>
+          </div>
+        </button>
+        <button class="flip" type="button" aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-face flip-front"><span class="tag myth">Mitos</span><h3>"Konselor akan memarahi dan menceramahiku."</h3><span class="hint">Ketuk untuk membalik ↻</span></div>
+            <div class="flip-face flip-back"><span class="tag fact">Fakta</span><h3>Konselor lebih banyak mendengar.</h3><p>Tugas konselor adalah memahami perasaanmu dan membantumu menemukan jalan keluar, bukan menghakimi.</p></div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Alurnya mudah</span>
+        <h2>Begini cara mendapatkan layanan konseling</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Kirim pesan WhatsApp</h3><p>Sapa konselor dan ceritakan singkat apa yang kamu rasakan. Boleh pakai nama samaran dulu.</p></li>
+        <li><h3>Atur jadwal</h3><p>Konselor akan membalas dan menawarkan waktu ngobrol, lewat chat atau bertemu di ruang BK.</p></li>
+        <li><h3>Sesi konseling</h3><p>Ceritakan dengan nyaman. Konselor mendengarkan dan bersama-sama mencari solusi.</p></li>
+        <li><h3>Tindak lanjut</h3><p>Konselor memantau perkembanganmu. Kamu boleh kembali kapan pun dibutuhkan.</p></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Pertanyaan yang sering muncul</span>
+        <h2>Masih ragu? Baca ini dulu</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Apakah layanan ini berbayar?</summary><p>Tidak. Layanan konseling di sekolah gratis untuk semua siswa.</p></details>
+        <details><summary>Bolehkah orang tua atau masyarakat umum bertanya?</summary><p>Boleh. Orang tua, wali, dan anak-anak dari masyarakat umum juga bisa bertanya seputar perkembangan dan kecemasan anak melalui WhatsApp.</p></details>
+        <details><summary>Kapan pesan WhatsApp dibalas?</summary><p>Layanan WhatsApp dibuka 24 jam, setiap hari. Kirim pesan kapan saja, konselor akan membalas secepatnya.</p></details>
+        <details><summary>Apa yang harus aku tulis di pesan pertama?</summary><p>Cukup salam, nama (atau nama samaran), kelas, dan satu kalimat tentang perasaanmu. Contoh: "Assalamu'alaikum Bu, saya kelas 8, akhir-akhir ini sering cemas."</p></details>
+        <details><summary>Bagaimana kalau aku merasa dalam bahaya?</summary><p>Segera beri tahu orang dewasa terdekat atau hubungi layanan darurat 112. Jangan menunggu balasan WhatsApp.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA WA (semua halaman) ===== -->
+<div class="band" style="padding-top:8px">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>Ada yang ingin kamu ceritakan?</h2>
+        <p>Konselor siap mendengarkan. Kirim pesan lewat WhatsApp untuk bertanya atau membuat janji konseling lanjutan.</p>
+        <div class="cta-num">Nomor WA: <code id="waNumText">0822-9075-9009</code> <button class="copy" type="button" id="copyBtn">Salin</button></div>
+      </div>
+      <a class="btn btn-sun js-wa" href="#" data-msg="Assalamu'alaikum Bu/Pak Konselor, saya ingin bertanya tentang layanan konseling.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+        Chat konselor
+      </a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="display:grid;gap:8px">
+      <b style="font-family:var(--font-display);font-size:20px">Ruang Tenang BK</b>
+      <p>Media layanan Bimbingan dan Konseling serta pendidikan Islam untuk siswa dan anak-anak. Isi website ini bersifat edukasi dan tidak menggantikan pemeriksaan oleh psikolog atau dokter.</p>
+    </div>
+    <div class="darurat">
+      <b>Butuh bantuan segera?</b>
+      <p>Jika kamu atau temanmu dalam bahaya, hubungi <b>112</b> (darurat). Layanan kesehatan jiwa Kemenkes: <b>healing119.id</b>.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float js-wa" href="#" data-msg="Assalamu'alaikum Bu/Pak Konselor, saya ingin bercerita." aria-label="Chat konselor lewat WhatsApp">
+  <span class="wa-bubble">Butuh teman cerita?</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+
+<script>
+/* ====== GANTI NOMOR WHATSAPP KONSELOR DI SINI ======
+   Format internasional tanpa + dan tanpa spasi, contoh: 6281234567890 */
+const WA_NUMBER = "6282290759009";
+
+// Pasang link WhatsApp di semua tombol
+document.querySelectorAll(".js-wa").forEach(a => {
+  const msg = a.dataset.msg || "Assalamu'alaikum, saya ingin konsultasi.";
+  a.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+document.getElementById("waNumText").textContent =
+  WA_NUMBER.replace(/^62(\d{3})(\d{4})(\d+)$/, "0$1-$2-$3") + " (24 jam)";
+
+// Salin nomor
+document.getElementById("copyBtn").addEventListener("click", e => {
+  const btn = e.currentTarget, txt = WA_NUMBER.replace(/^62/, "0");
+  const done = () => { btn.textContent = "Tersalin!"; setTimeout(() => btn.textContent = "Salin", 1800); };
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).then(done).catch(selectNum);
+  } else selectNum();
+  function selectNum(){
+    const r = document.createRange(); r.selectNodeContents(document.getElementById("waNumText"));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Tekan Ctrl+C";
+  }
+});
+
+// ====== Navigasi halaman (hash) ======
+const PAGES = ["beranda", "kecemasan", "manfaat"];
+const SECTION_OWNER = { napas: "beranda", ujian: "kecemasan", sosial: "kecemasan", overthinking: "kecemasan", gagal: "kecemasan", bully: "kecemasan", rumah: "kecemasan" };
+function route(){
+  const h = location.hash.slice(1);
+  const page = PAGES.includes(h) ? h : (SECTION_OWNER[h] || "beranda");
+  document.querySelectorAll("[data-page]").forEach(s => s.hidden = s.dataset.page !== page);
+  document.querySelectorAll("[data-link]").forEach(a => {
+    if (a.dataset.link === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  if (SECTION_OWNER[h]) {
+    requestAnimationFrame(() => document.getElementById(h)?.scrollIntoView({ block: "start" }));
+  } else {
+    window.scrollTo(0, 0);
+  }
+}
+addEventListener("hashchange", route);
+route();
+
+// ====== Cek perasaan ======
+const replies = {
+  senang: "Alhamdulillah! Senang mendengarnya. Bagikan senyummu ke teman hari ini, senyum itu sedekah.",
+  biasa: "Tidak apa-apa merasa biasa saja. Coba lakukan satu hal kecil yang kamu sukai hari ini.",
+  cemas: "Rasa cemas itu wajar. Coba latihan Napas Balon di bawah, lalu lihat halaman Kecemasan & Solusi.",
+  sedih: "Peluk dari jauh untukmu. Sedih boleh kok. Kalau ingin bercerita, konselor siap mendengarkan lewat WhatsApp.",
+  marah: "Saat kesal, Rasulullah ﷺ menganjurkan kita diam sejenak, berwudhu, dan duduk bila sedang berdiri. Tarik napas pelan, ya."
+};
+document.querySelectorAll("[data-mood]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-mood]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.getElementById("moodReply").textContent = replies[b.dataset.mood];
+}));
+
+// ====== Napas balon ======
+const balloon = document.getElementById("balloon"), label = document.getElementById("breathLabel"), bBtn = document.getElementById("breathBtn");
+let timer = null;
+function stopBreath(){ clearTimeout(timer); timer = null; balloon.classList.remove("big"); label.textContent = "Siap?"; bBtn.textContent = "Mulai latihan"; }
+bBtn.addEventListener("click", () => {
+  if (timer) return stopBreath();
+  bBtn.textContent = "Berhenti";
+  let round = 0;
+  const seq = [["Tarik napas...", true, 4000], ["Tahan... Bismillah", true, 2000], ["Hembuskan...", false, 4000]];
+  let i = 0;
+  (function step(){
+    if (i === seq.length) { i = 0; round++; }
+    if (round === 5) { balloon.classList.remove("big"); label.textContent = "Alhamdulillah!"; bBtn.textContent = "Ulangi latihan"; timer = null; return; }
+    const [t, big, ms] = seq[i++];
+    label.textContent = t + " (" + (round + 1) + "/5)";
+    balloon.classList.toggle("big", big);
+    timer = setTimeout(step, ms);
+  })();
+});
+
+// ====== Kartu mitos/fakta ======
+document.querySelectorAll(".flip").forEach(c => c.addEventListener("click", () =>
+  c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") !== "true")));
+</script>
+
+</body>
+</html>
